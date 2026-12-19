@@ -11,3 +11,7 @@ __pycache__/
 .venv/
 .vscode/
 .env
+
+# Generated example histories
+/nearest.json
+/congestion.json

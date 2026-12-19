@@ -2,6 +2,8 @@
 
 A deterministic Haskell experiment on a 24 × 16 grid. Ask how many people leave within a fixed horizon when routing changes at a chosen tick. Ticks and cells have no physical calibration. Use only for teaching.
 
+[Try the five-minute demo](DEMO.md) · [Build and test workflow](https://github.com/parthivmudireddy/EvacFlow/actions) · [Maintenance roadmap](ROADMAP.md)
+
 ## Features
 
 - Compare nearest-exit, congestion-aware and hazard-aware routing on six preset layouts.
@@ -81,6 +83,8 @@ See REPORT.md for earlier measured results and TESTING.md for current verificati
 
 
 ## Tests and contributions
+
+The repository includes a [GitHub Actions workflow](.github/workflows/ci.yml) for native compilation, regression checks, HTTP integration and mocked UI checks. See the Actions run history for actual status; the workflow definition alone does not establish a passing build.
 
 See [TESTING.md](TESTING.md) for current verification, optional smoke and browser tests, and known coverage gaps. [REPORT.md](REPORT.md) documents historical experimental results; [VIVA.md](VIVA.md) provides an educational demo script. See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting issues and making changes.
 

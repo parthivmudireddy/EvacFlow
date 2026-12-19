@@ -1,0 +1,45 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install Haskell compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ghc
+          ghc --version
+          python3 --version
+          node --version
+      - name: Build and check the Haskell engine
+        run: |
+          ghc -O2 src/Main.hs -o engine
+          ./engine test
+      - name: Run deterministic regression checks
+        run: python3 tests/regression.py
+      - name: Check the real HTTP integration
+        run: python3 tests/integration.py
+      - name: Run UI and bridge smoke tests
+        run: |
+          node tests/ui-smoke.cjs
+          python3 tests/bridge-smoke.py
+      - name: Check JavaScript and Python syntax
+        run: |
+          for file in web/*.js web/vendor/*.js; do
+            node --input-type=module --check < "$file"
+          done
+          python3 -m py_compile server.py tests/*.py

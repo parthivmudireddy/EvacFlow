@@ -31,7 +31,7 @@ The Final-Simple archive was inspected before preparation. The following checks 
 - JavaScript module syntax checks and Python byte-compilation: passed.
 - The Haskell engine SHA-256 is `ce304713b200c83b9f61b0712abc797a11a2543cea93f901ac957df5dd9566dc`, identical to the input archive.
 
-GHC is unavailable in the preparation environment. No new native build, Haskell regression run, or real-browser integration test was performed. Historical results remain labelled as such. Before a public release, run the commands in the README on a machine with GHC and complete the rehearsal checklist above.
+GHC is unavailable in the preparation environment. No new native build, Haskell regression run, or real-browser integration test was performed. Historical results remain labelled as such. The public prototype still needs the native build and real-browser rehearsal. Run the commands in the README on a machine with GHC and complete the checklist above.
 
 ### Repeat the smoke checks
 
@@ -43,3 +43,9 @@ python3 tests/bridge-smoke.py
 ```
 
 On Windows use `python tests/bridge-smoke.py`. These are not substitutes for the native invariant or regression tests.
+
+## Continuous integration
+
+The [Build and test workflow](.github/workflows/ci.yml) runs on main-branch pushes, pull requests and manual dispatch. It uses Ubuntu 24.04 and the distribution GHC package, then runs the native invariant suite, deterministic regression suite, real HTTP integration and mocked UI/bridge smoke tests. This does not certify Windows startup or WebGL rendering. Read the [actual workflow run history](https://github.com/parthivmudireddy/EvacFlow/actions) for results.
+
+After compiling the engine, run `python3 tests/integration.py` (or `python tests/integration.py` on Windows). It compares the JSON response from the real Python HTTP bridge with the output of the Haskell executable and checks invalid requests. It uses an ephemeral loopback port; no manual server startup is necessary.
