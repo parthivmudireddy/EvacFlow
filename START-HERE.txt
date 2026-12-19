@@ -1,0 +1,18 @@
+EVACFLOW FINAL SIMPLE — Windows demo
+
+1. Extract the ZIP completely. Open the extracted folder.
+2. Double-click START-WINDOWS.bat (or run it in VS Code).
+3. Wait for "Invariant and history checks passed" and open:
+   http://127.0.0.1:8770
+   The launcher should open it automatically. Keep the terminal open.
+4. Wait for Engine ready.
+5. Click Compare routing strategies. You start at tick 0.
+6. Click Play. Click Show results whenever you want to jump to tick 120.
+7. Read VIVA.md for the simple presentation and likely faculty questions.
+
+Already installed on your laptop: GHC and Python.
+No Node.js or internet is needed at runtime.
+Do not open index.html directly.
+
+See TESTING.md for this release's exact test coverage and remaining checks.
+Academic use only, not validated for real-life emergency planning.

@@ -1,0 +1,13 @@
+# Haskell build artifacts
+/engine
+/engine.exe
+*.hi
+*.o
+/dist-newstyle/
+
+# Python and local editor files
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.env

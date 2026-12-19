@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EvacFlow Final · Simulation lab</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <svg
+        width="35"
+        height="34"
+        viewBox="0 0 35 34"
+        fill="none"
+        stroke="#c35225"
+        stroke-width="4"
+      >
+        <path d="M1 4h10l11 13-11 13H1M14 4h6l11 13-11 13h-6M1 17h12" /></svg
+      ><b>EvacFlow</b><small>Final · Evacuation laboratory</small
+      ><span id="status" role="status">Initializing</span
+      ><button id="guide">Demo guide</button>
+    </header>
+    <main>
+      <aside>
+        <small>Scenario setup</small>
+
+        <label for="scenario">Building preset</label
+        ><select id="scenario">
+          <option value="0">Normal evacuation</option>
+          <option value="5" selected>Design studio</option>
+          <option value="1">Congestion challenge</option>
+          <option value="2">Blocked exit + hazard</option>
+          <option value="4">Office suite layout</option>
+          <option value="3">No accessible exit</option>
+        </select>
+        <div class="pair">
+          <label
+            >Occupants<input
+              id="count"
+              type="number"
+              min="0"
+              max="150"
+              value="42"
+              required /></label
+          ><label
+            >Ticks<input
+              id="steps"
+              type="number"
+              min="1"
+              max="180"
+              value="120"
+              required
+          /></label>
+        </div>
+        <hr />
+        <label for="strategy">Routing strategy</label
+        ><select id="strategy">
+          <option value="Nearest">Nearest exit</option>
+          <option value="Congestion">Congestion-aware</option>
+          <option value="Hazard">Hazard-aware</option>
+        </select>
+        <p id="cost"></p>
+        <label>Close exits</label>
+        <div id="exits">
+          <label><input type="checkbox" />E1</label
+          ><label><input type="checkbox" />E2</label
+          ><label><input type="checkbox" />E3</label>
+        </div>
+        <button id="experiment">Compare routing strategies</button><button id="run">New baseline</button
+        ><button id="branch">Fork at tick 0</button>
+        <p>
+          Change routing or closures to fork the baseline. A new fork replaces
+          the alternative.
+        </p>
+      </aside>
+      <section>
+        <nav>
+          <button id="iso" aria-pressed="true">3D model</button
+          ><button id="view">Plan</button
+          ><button id="cameraReset" title="Reset camera">↺ Reset view</button
+          ><button id="heat">Heatmap</button
+          ><button id="signals" aria-pressed="true">Movement signals</button
+          ><button id="compare">Split view</button
+          ><button
+            id="focus"
+            title="Toggle expanded viewport"
+            aria-label="Expand viewport"
+          >
+            ⛶
+          </button>
+        </nav>
+        <div id="mission" role="status"></div><div id="views">
+          <div class="pane">
+            <small id="activeTag"></small><canvas id="map"></canvas>
+          </div>
+          <div class="pane" id="basePane" hidden>
+            <small>Baseline</small><canvas id="baseline"></canvas>
+          </div>
+        </div>
+        <div id="scale" hidden>1 <i></i> 9 &nbsp; people per 3 × 3 cells</div>
+        <div class="legend">
+          <span><b style="color: #83bfe8">●</b> Occupant</span
+          ><span>■ Open</span><span>■ Closed</span><span>■ Hazard</span
+          ><em>Signals: teal moved · amber waiting · red contested · purple unreachable</em>
+        </div>
+      </section>
+      <aside>
+        <small>Live telemetry</small>
+        <div class="tabs">
+          <button id="analysis" aria-pressed="true">Analysis</button
+          ><button id="person">Inspector</button>
+        </div>
+        <div id="results">
+          <div id="summary"></div>
+          <canvas id="graph" width="540" height="164"></canvas>
+          <div id="comparisonResult"></div><div id="metrics"></div>
+        </div>
+        <div id="detail" hidden>
+          <label for="who">Occupant ID</label
+          ><select id="who"></select>
+          <div id="selection"></div>
+          <hr />
+          <small>Haskell / State transition</small>
+          <pre>
+nextState :: State -> State
+history n = take (n+1)
+          . iterate nextState</pre>
+          <p id="transition"></p>
+          <p>
+            The orange line traces visited cells. It ends at the last recorded
+            position.
+          </p>
+          <details>
+            <summary>Raw state pair</summary>
+            <pre id="inspect"></pre>
+          </details>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <div class="controls">
+        <button id="reset" title="Restart">↺</button
+        ><button id="back" title="Previous tick">◂</button
+        ><button id="play">▸ Play</button
+        ><button id="forward" title="Next tick">▸</button><button id="end">Show results</button
+        ><select id="speed" aria-label="Playback speed">
+          <option value="500">0.5×</option>
+          <option value="250" selected>1×</option>
+          <option value="100">2.5×</option></select
+        ><strong id="clock"></strong><span id="event"></span>
+      </div>
+      <div class="lane">
+        <small>Tick</small>
+        <div class="ruler">
+          <div id="marks"></div>
+          <input
+            id="scrub"
+            aria-label="Tick"
+            type="range"
+            min="0"
+            max="120"
+            value="0"
+          />
+        </div>
+      </div>
+      <div class="lane">
+        <small>Baseline</small>
+        <div class="track" id="original"></div>
+      </div>
+      <div class="lane">
+        <small>Alternative</small>
+        <div class="track" id="future"></div>
+      </div>
+    </footer>
+    <dialog id="help">
+      <button onclick="this.parentElement.close()">Close ×</button
+      ><small>Faculty demonstration / 4 min</small>
+      <h2>One building, two futures</h2>
+      <ol>
+        <li>Click Compare routing strategies. Both runs start at tick zero with 100 occupants and all exits open.</li><li>Press Play to watch both futures. Click Show results to jump to the final tick and compare.</li>
+        <li>
+          Return to tick 10. Click an occupant, then step forward to inspect the
+          transition.
+        </li>
+        <li>
+          Close E1 and fork again at the current tick. The baseline stays intact. The new policy first affects the next movement.
+        </li>
+      </ol>
+      <p>
+        Educational grid simulation. Ticks have no physical time calibration.
+        Unsuitable for emergency planning.
+      </p>
+      <button id="demo">Prepare comparison</button>
+    </dialog>
+    <script>
+      window.addEventListener("error", function(e) {
+        document.getElementById("status").textContent = "Frontend error: " + (e.message || "Could not load script. Use the launcher and refresh.");
+      }, true);
+      window.addEventListener("unhandledrejection", function(e) {
+        document.getElementById("status").textContent = "Frontend error: " + String(e.reason);
+      });
+    </script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
