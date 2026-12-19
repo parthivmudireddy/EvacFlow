@@ -13,7 +13,7 @@ Download the repository using **Code → Download ZIP**, extract the complete fo
 3. Compare evacuated counts, elapsed ticks and conflicts. Toggle the heatmap, switch between 3D and plan views, and scrub back through the history.
 4. Select an occupant to inspect its decision and previous position. Try a later fork by selecting a tick, changing a routing strategy or exit closure, and pressing **Fork**.
 
-Earlier experiments recorded 60/100 evacuated with nearest-exit and 100/100 with congestion-aware routing in this particular layout and horizon. These are historical observations, not newly measured or universal outcomes; see [REPORT.md](REPORT.md).
+[GitHub Actions run #1](https://github.com/parthivmudireddy/EvacFlow/actions/runs/50503079548) reproduced 60/100 evacuated with nearest-exit and 100/100 with congestion-aware routing in this specific layout and horizon. These are simulated outcomes, not universal or real-world guarantees; see [REPORT.md](REPORT.md). The workflow also includes a subsequent real-browser screenshot check; see the run's artifacts if it succeeds.
 
 ## 3. Reproduce without a browser
 

@@ -49,3 +49,11 @@ On Windows use `python tests/bridge-smoke.py`. These are not substitutes for the
 The [Build and test workflow](.github/workflows/ci.yml) runs on main-branch pushes, pull requests and manual dispatch. It uses Ubuntu 24.04 and the distribution GHC package, then runs the native invariant suite, deterministic regression suite, real HTTP integration and mocked UI/bridge smoke tests. This does not certify Windows startup or WebGL rendering. Read the [actual workflow run history](https://github.com/parthivmudireddy/EvacFlow/actions) for results.
 
 After compiling the engine, run `python3 tests/integration.py` (or `python tests/integration.py` on Windows). It compares the JSON response from the real Python HTTP bridge with the output of the Haskell executable and checks invalid requests. It uses an ephemeral loopback port; no manual server startup is necessary.
+
+### First successful native CI run
+
+[Run #1 (December 19, 2026)](https://github.com/parthivmudireddy/EvacFlow/actions/runs/50503079548) passed checkout, installation of GHC 9.14.1, native compilation and invariant checks, Python regression and live HTTP integration, mocked UI/bridge smoke tests, and syntax checks. The regression log reproduced the specific 100-occupant challenge: nearest 60 evacuated (513 conflicts); congestion-aware 100 evacuated (403 conflicts, completion tick 99). These observations do not validate real emergency procedures.
+
+### Browser demonstration evidence
+
+The workflow now also runs a targeted real Chromium comparison against the compiled Haskell engine. If that step passes, its run publishes two actual screenshots as the `evacflow-comparison` artifact. This is a headless browser test, not a physical-GPU or Windows launcher test. The browser step was not part of run #1; see subsequent runs for its result.

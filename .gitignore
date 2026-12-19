@@ -15,3 +15,4 @@ __pycache__/
 # Generated example histories
 /nearest.json
 /congestion.json
+/demo-output/

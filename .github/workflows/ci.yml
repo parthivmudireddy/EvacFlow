@@ -43,3 +43,17 @@ jobs:
             node --input-type=module --check < "$file"
           done
           python3 -m py_compile server.py tests/*.py
+
+      - name: Install test-only Chromium and Playwright
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright==1.56.0
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Run the real browser demonstration
+        run: .venv/bin/python tests/demo-browser.py
+      - name: Upload real comparison screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: evacflow-comparison
+          path: demo-output/*.png
+          if-no-files-found: error

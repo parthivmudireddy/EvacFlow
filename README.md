@@ -2,6 +2,8 @@
 
 A deterministic Haskell experiment on a 24 × 16 grid. Ask how many people leave within a fixed horizon when routing changes at a chosen tick. Ticks and cells have no physical calibration. Use only for teaching.
 
+[![Build and test](https://github.com/parthivmudireddy/EvacFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/parthivmudireddy/EvacFlow/actions/workflows/ci.yml)
+
 [Try the five-minute demo](DEMO.md) · [Build and test workflow](https://github.com/parthivmudireddy/EvacFlow/actions) · [Maintenance roadmap](ROADMAP.md)
 
 ## Features
